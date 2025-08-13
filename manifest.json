@@ -1,0 +1,39 @@
+{
+	"manifest_version": 3,
+	"name": "Yahoo Finance Highlighter",
+	"short_name": "Highlighter",
+	"version": "1.1.0",
+	"author": "Arnold Tian",
+	"description": "A simple, lightweight Chrome extension that highlights stocks based on custom filters on Yahoo Finance's stocks pages.",
+	"permissions": [
+		"scripting",
+		"storage",
+		"tabs"
+	],
+	"host_permissions": [
+		"https://finance.yahoo.com/markets/stocks/*"
+	],
+	"icons": {
+		"16": "icons/icon16.png",
+		"32": "icons/icon32.png",
+		"48": "icons/icon48.png",
+		"128": "icons/icon128.png"
+	},
+	"action": {
+		"default_icon": {
+			"16": "icons/icon16.png",
+			"32": "icons/icon32.png",
+			"48": "icons/icon48.png",
+			"128": "icons/icon128.png"
+		},
+		"default_title": "Yahoo Finance Highlighter"
+	},
+	"content_scripts": [{
+		"matches": ["https://finance.yahoo.com/markets/stocks/*"],
+		"js": ["content.js"],
+		"run_at": "document_idle"
+	}],
+	"background": {
+		"service_worker": "background.js"
+	}
+}
